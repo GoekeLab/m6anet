@@ -1,7 +1,6 @@
 import os
 import torch
 import toml
-import pkg_resources
 import pathlib
 import numpy as np
 import warnings
