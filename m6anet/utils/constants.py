@@ -1,25 +1,25 @@
 r"""
 This module is a collection of builder functions used during training and inference for building Python object from configuration files
 """
-import pkg_resources
+from importlib.resources import files
 from itertools import product
 import numpy as np
 
 DEFAULT_PRETRAINED_MODELS = ['HCT116_RNA002', 'arabidopsis_RNA002', 'HEK293T_RNA004']
 
 DEFAULT_PRETRAINED_MODEL = 'HCT116_RNA002'
-DEFAULT_MODEL_CONFIG = pkg_resources.resource_filename('m6anet.model', 'configs/model_configs/m6anet.toml')
-DEFAULT_MODEL_WEIGHTS = pkg_resources.resource_filename('m6anet.model', 'model_states/rna002_hct116.pt')
-DEFAULT_NORM_PATH = pkg_resources.resource_filename('m6anet.model', 'norm_factors/rna002_hct116.joblib')
+DEFAULT_MODEL_CONFIG = str(files('m6anet.model').joinpath('configs/model_configs/m6anet.toml'))
+DEFAULT_MODEL_WEIGHTS = str(files('m6anet.model').joinpath('model_states/rna002_hct116.pt'))
+DEFAULT_NORM_PATH = str(files('m6anet.model').joinpath('norm_factors/rna002_hct116.joblib'))
 DEFAULT_MIN_READS = 20
 DEFAULT_READ_THRESHOLD = 0.033379376
 
-ARABIDOPSIS_MODEL_WEIGHTS = pkg_resources.resource_filename('m6anet.model', 'model_states/rna002_arabidopsis_virc.pt')
-ARABIDOPSIS_NORM_PATH = pkg_resources.resource_filename('m6anet.model', 'norm_factors/rna002_arabidopsis_virc.joblib')
+ARABIDOPSIS_MODEL_WEIGHTS = str(files('m6anet.model').joinpath('model_states/rna002_arabidopsis_virc.pt'))
+ARABIDOPSIS_NORM_PATH = str(files('m6anet.model').joinpath('norm_factors/rna002_arabidopsis_virc.joblib'))
 ARABIDOPSIS_READ_THRESHOLD = 0.0032978046219796
 
-HEK293TRNA004_GLORI_MODEL_WEIGHTS = pkg_resources.resource_filename('m6anet.model', 'model_states/rna004_hek293t_glori.pt')
-HEK293TRNA004_M6ACE_MODEL_WEIGHTS = pkg_resources.resource_filename('m6anet.model', 'model_states/rna004_hek293t_m6ace.pt')
+HEK293TRNA004_GLORI_MODEL_WEIGHTS = str(files('m6anet.model').joinpath('model_states/rna004_hek293t_glori.pt'))
+HEK293TRNA004_M6ACE_MODEL_WEIGHTS = str(files('m6anet.model').joinpath('model_states/rna004_hek293t_m6ace.pt'))
 
 PRETRAINED_CONFIGS = {'HCT116_RNA002': (DEFAULT_MODEL_WEIGHTS, DEFAULT_READ_THRESHOLD, DEFAULT_NORM_PATH),
                       'arabidopsis_RNA002': (ARABIDOPSIS_MODEL_WEIGHTS, ARABIDOPSIS_READ_THRESHOLD, ARABIDOPSIS_NORM_PATH),
